@@ -1,38 +1,5 @@
 [
   {
-    "id": "price_1RTmNDPo9yD7PttVdg6k0D9U",
-    "name": {
-      "ja": "顔リズムプロ(振動器無し)",
-      "en": "Kaorhythm Pro (without Vibration Module)"
-    },
-    "description": {
-      "ja": "",
-      "en": "Includes the Kaorhythm Pro device only (vibration module not included)."
-    },
-    "contents": {
-      "ja": [
-        "顔リズム1台",
-        "顔リズム用今治ゴムタオル",
-        "顔リズム専用バッグ"
-      ],
-      "en": [
-        "1 Kaorhythm Pro device",
-        "Imabari towel for Kaorhythm",
-        "Exclusive Kaorhythm carry bag"
-      ]
-    },
-    "price": 165000,
-    "images": [
-      "/images/products/kaorythm_new.jpg"
-    ],
-    "category": {
-      "ja": "顔リズム本体",
-      "en": "Kaorhythm Main Body"
-    },
-    "new": true,
-    "disabled": false
-  },
-  {
     "id": "price_1QoDBNPo9yD7PttVeNZrVUuF",
     "name": {
       "ja": "顔リズムプロ(振動器付きセット)",
