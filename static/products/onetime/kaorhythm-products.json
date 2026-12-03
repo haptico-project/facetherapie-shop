@@ -25,8 +25,8 @@
     },
     "price": 220000,
     "images": [
-      "/images/products/kaorythm_new.jpg",
-      "/images/products/common/vibrator.png"
+      "/images/products/kaorythm_new.webp",
+      "/images/products/common/vibrator.webp"
     ],
     "category": {
       "ja": "顔リズム本体",
@@ -47,7 +47,7 @@
     },
     "price": 5500,
     "images": [
-      "/images/products/kaorhythm/ゴム付きタオルピンク色.jpg"
+      "/images/products/kaorhythm/ゴム付きタオルピンク色.webp"
     ],
     "category": {
       "ja": "顔リズムアクセサリ",
@@ -68,7 +68,7 @@
     },
     "price": 5500,
     "images": [
-      "/images/products/kaorhythm/ゴム付きタオルブルー色.jpg"
+      "/images/products/kaorhythm/ゴム付きタオルブルー色.webp"
     ],
     "category": {
       "ja": "顔リズムアクセサリ",
@@ -89,7 +89,7 @@
     },
     "price": 2750,
     "images": [
-      "/images/products/kaorhythm/ゴム無しタオルピンク色.jpg"
+      "/images/products/kaorhythm/ゴム無しタオルピンク色.webp"
     ],
     "category": {
       "ja": "顔リズムアクセサリ",
@@ -110,7 +110,7 @@
     },
     "price": 2750,
     "images": [
-      "/images/products/kaorhythm/ゴム無しタオル白色.jpg"
+      "/images/products/kaorhythm/ゴム無しタオル白色.webp"
     ],
     "category": {
       "ja": "顔リズムアクセサリ",
@@ -131,7 +131,7 @@
     },
     "price": 3300,
     "images": [
-      "/images/products/kaorhythm/コラーゲンモイストパック.jpg"
+      "/images/products/kaorhythm/コラーゲンモイストパック.webp"
     ],
     "category": {
       "ja": "顔リズムアクセサリ",
@@ -152,7 +152,7 @@
     },
     "price": 8800,
     "images": [
-      "/images/products/kaorhythm/伝振保湿シート.jpg"
+      "/images/products/kaorhythm/伝振保湿シート.webp"
     ],
     "category": {
       "ja": "顔リズムアクセサリ",
@@ -173,8 +173,8 @@
     },
     "price": 880,
     "images": [
-      "/images/products/common/vibrator.png",
-      "/images/products/common/connect_cable.jpg"
+      "/images/products/common/vibrator.webp",
+      "/images/products/common/connect_cable.webp"
     ],
     "category": {
       "ja": "顔リズムアクセサリ",
@@ -195,7 +195,7 @@
     },
     "price": 19800,
     "images": [
-      "/images/products/noimage.png"
+      "/images/products/noimage.webp"
     ],
     "category": {
       "ja": "顔リズムアクセサリ",

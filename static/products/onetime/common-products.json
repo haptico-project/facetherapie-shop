@@ -11,7 +11,7 @@
     },
     "price": 55000,
     "images": [
-      "/images/products/common/vibrator.png"
+      "/images/products/common/vibrator.webp"
     ],
     "category": {
       "ja": "共通アクセサリ",
@@ -40,7 +40,7 @@
     },
     "price": 3980,
     "images": [
-      "/images/products/common/vibrator-porch.png"
+      "/images/products/common/vibrator-porch.webp"
     ],
     "category": {
       "ja": "共通アクセサリ",

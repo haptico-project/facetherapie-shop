@@ -23,7 +23,7 @@
 		<!-- Hero Section -->
 		<section class="mx-auto max-w-7xl pb-16 md:px-8 md:pt-8 md:pb-24">
 			<div class="aspect-[3/2] w-full overflow-hidden bg-surface md:rounded-[28px]">
-				<img src="/images/top.jpg"
+				<img src="/images/top.webp"
 						 alt="facetherapie Hero"
 						 class="h-full w-full object-cover object-center" />
 			</div>
