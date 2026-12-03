@@ -35,6 +35,14 @@ describe('refreshCartItems', () => {
 		expect(item.price).toBe(3300);
 	});
 
+	it('refreshes the variant too, so the cart can still tell which color / size was chosen', () => {
+		const variant = { group: 'cover', size: 'small', color: 'pink' };
+		const old = stored({ name: { ja: '丸カバー小（ピンク）', en: 'Round Cover Small (Pink)' }, variant: undefined });
+		const [item] = refreshCartItems([old], [product({ name: { ja: '丸カバー', en: 'Round Cover' }, variant })]);
+		expect(item.name).toEqual({ ja: '丸カバー', en: 'Round Cover' });
+		expect(item.variant).toEqual(variant);
+	});
+
 	it('keeps quantity and id', () => {
 		const [item] = refreshCartItems([stored({ quantity: 5 })], [product()]);
 		expect(item.quantity).toBe(5);

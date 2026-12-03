@@ -12,6 +12,9 @@ import type { Product, ProductVariant, VariantAxis } from './Product';
  *   - variant が無い商品 = 単独商品。variant は 1 つだけ持てるので、1 商品が 2 グループに属することは構造上ない。
  *   - 1 グループは 2 商品以上。グループ内の全商品は同じ軸（color だけ／size だけ／両方）を持ち、カテゴリも同じ。
  *   - 同じグループ内で (color, size) の組み合わせは重複しない。各バリエーションは別 ID（別 Price）の独立した商品のまま。
+ *   - name はグループ共通の表示名（選べる色・サイズの語を含めない）。グループ内の全商品で ja / en とも同じ値にする。
+ *     どのバリエーションかは variant の値で表し、カート等では displayName()（＝表示名＋「（小・ピンク）」）で示す。
+ *     商品固有名詞の一部としての色表現（選択肢ではないもの）は name に残してよい。
  *   検証は validateVariants()（実データに対する unit test で常時チェック）。
  */
 
@@ -38,6 +41,23 @@ const ORDER: Record<VariantAxis, string[]> = { color: Object.keys(COLORS), size:
 export function axisLabel(axis: VariantAxis, value: string, locale: 'ja' | 'en'): string {
 	const dict = (axis === 'color' ? COLORS : SIZES) as Record<string, { ja: string; en: string }>;
 	return dict[value]?.[locale] ?? value;
+}
+
+/** 選んだバリエーションの表記（size → color の順）。例：「小・ピンク」／「Small / Pink」。単独商品は空文字 */
+export function variantLabel(product: Pick<Product, 'variant'>, locale: 'ja' | 'en'): string {
+	const v = product.variant;
+	if (!v) return '';
+	return AXES.filter((a) => v[a] !== undefined)
+		.map((a) => axisLabel(a, v[a]!, locale))
+		.join(locale === 'ja' ? '・' : ' / ');
+}
+
+/** 商品名＋選んだバリエーション。例：「Dr.AI HARU丸カバー（小・ピンク）」／「Dr.AI HARU Round Cover (Small / Pink)」。単独商品は name のまま */
+export function displayName(product: Pick<Product, 'name' | 'variant'>, locale: 'ja' | 'en'): string {
+	const name = product.name?.[locale] ?? '';
+	const label = variantLabel(product, locale);
+	if (!label) return name;
+	return locale === 'ja' ? `${name}（${label}）` : `${name} (${label})`;
 }
 
 export function swatchOf(color: string): string | undefined {
@@ -167,6 +187,7 @@ export function validateVariants(products: Product[]): string[] {
 		if (new Set(ms.map((m) => `${m.category.ja}|${m.category.en}`)).size > 1) errors.push(`${g}: カテゴリが揃っていない`);
 		const combos = ms.map((m) => `${m.variant?.color ?? '-'}|${m.variant?.size ?? '-'}`);
 		if (new Set(combos).size !== combos.length) errors.push(`${g}: 同じ色・サイズの組み合わせが重複している`);
+		if (new Set(ms.map((m) => `${m.name?.ja}|${m.name?.en}`)).size > 1) errors.push(`${g}: 商品名（ja / en）がグループ内で揃っていない（色・サイズの語は name に入れない）`);
 	}
 	return errors;
 }

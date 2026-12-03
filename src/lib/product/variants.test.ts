@@ -3,10 +3,11 @@ import kaorhythm from '../../../static/products/onetime/kaorhythm-products.json'
 import draiHaru from '../../../static/products/onetime/drai-haru-products.json';
 import common from '../../../static/products/onetime/common-products.json';
 import type { Product } from './Product';
-import { groupForList, membersOf, optionsFor, valuesOf, axesOf, priceRange, validateVariants } from './variants';
+import { groupForList, membersOf, optionsFor, valuesOf, axesOf, priceRange, validateVariants, variantLabel, displayName } from './variants';
 
-const p = (id: string, variant?: Product['variant'], price = 1000, category = 'acc') =>
-	({ id, name: { ja: id, en: id }, description: { ja: '', en: '' }, price, images: [`/${id}.webp`], category: { ja: category, en: category }, new: false, disabled: false, variant }) as unknown as Product;
+// 名前はグループ共通（グループ ID）。単独商品は ID
+const p = (id: string, variant?: Product['variant'], price = 1000, category = 'acc', name = variant?.group ?? id) =>
+	({ id, name: { ja: name, en: name }, description: { ja: '', en: '' }, price, images: [`/${id}.webp`], category: { ja: category, en: category }, new: false, disabled: false, variant }) as unknown as Product;
 
 // 色×サイズで、組み合わせが欠けているグループ（large×blue が無い）
 const sS_pink = p('s-pink', { group: 'cover', size: 'small', color: 'pink' }, 3980);
@@ -89,6 +90,23 @@ describe('priceRange', () => {
 	});
 });
 
+describe('variantLabel / displayName', () => {
+	it('shows the chosen size and color after the shared group name', () => {
+		expect(variantLabel(sL_pink, 'ja')).toBe('大・ピンク');
+		expect(variantLabel(sL_pink, 'en')).toBe('Large / Pink');
+		expect(displayName(sS_blue, 'ja')).toBe('cover（小・ブルー）');
+		expect(displayName(sS_blue, 'en')).toBe('cover (Small / Blue)');
+		expect(displayName(towelWhite, 'ja')).toBe('towel（ホワイト）');
+		expect(displayName(towelWhite, 'en')).toBe('towel (White)');
+	});
+
+	it('leaves a single product as is', () => {
+		expect(variantLabel(single, 'ja')).toBe('');
+		expect(displayName(single, 'ja')).toBe('single');
+		expect(displayName(single, 'en')).toBe('single');
+	});
+});
+
 describe('validateVariants', () => {
 	it('accepts consistent data', () => {
 		expect(validateVariants(all)).toEqual([]);
@@ -103,7 +121,9 @@ describe('validateVariants', () => {
 			p('e', { group: 'g3', color: 'purple' }), // 未定義の色
 			p('f', { group: 'g4', color: 'pink' }, 1, 'x'),
 			p('g', { group: 'g4', color: 'blue' }, 1, 'y'), // カテゴリ違い
-			p('h', { group: 'Bad Group', color: 'pink' })
+			p('h', { group: 'Bad Group', color: 'pink' }),
+			p('i', { group: 'g5', color: 'pink' }, 1, 'acc', 'タオル ピンク色'),
+			p('j', { group: 'g5', color: 'blue' }, 1, 'acc', 'タオル 青色') // 名前に色が入っていて揃っていない
 		]);
 		const text = errs.join('\n');
 		expect(text).toMatch(/g1: 同じ色・サイズ/);
@@ -112,6 +132,7 @@ describe('validateVariants', () => {
 		expect(text).toMatch(/g3: グループの商品が 1 つしかない/);
 		expect(text).toMatch(/g4: カテゴリが揃っていない/);
 		expect(text).toMatch(/h: group "Bad Group"/);
+		expect(text).toMatch(/g5: 商品名（ja \/ en）がグループ内で揃っていない/);
 	});
 });
 
@@ -133,5 +154,27 @@ describe('product data', () => {
 			'haru-round-cover': ['small/pink', 'small/black', 'large/pink', 'large/black']
 		});
 		expect(products.filter((x) => !x.variant)).toHaveLength(9);
+	});
+
+	it('uses the shared group name as the title and keeps the chosen variant in the cart name', () => {
+		const names: Record<string, { ja: string[]; en: string[] }> = {};
+		for (const x of products) {
+			if (!x.variant) continue;
+			const n = (names[x.variant.group] ??= { ja: [], en: [] });
+			n.ja.push(displayName(x, 'ja'));
+			n.en.push(displayName(x, 'en'));
+		}
+		const title = (g: string) => products.find((x) => x.variant?.group === g)!.name;
+		expect(title('kaorhythm-towel-band')).toEqual({ ja: '顔リズムゴム付タオル（洗い替え用）', en: 'Kaorhythm Towel with Band' });
+		expect(title('kaorhythm-towel-plain')).toEqual({ ja: '顔リズムゴム無しタオル', en: 'Kaorhythm Plain Towel' });
+		expect(title('haru-collagen-mask')).toEqual({ ja: 'Dr.AI HARUアタッチメントコラーゲンマスク', en: 'Dr.AI HARU Attachment Collagen Mask' });
+		expect(title('haru-round-cover')).toEqual({ ja: 'Dr.AI HARU丸カバー', en: 'Dr.AI HARU Round Cover' });
+		expect(names['haru-round-cover']).toEqual({
+			ja: ['Dr.AI HARU丸カバー（小・ピンク）', 'Dr.AI HARU丸カバー（小・ブラック）', 'Dr.AI HARU丸カバー（大・ピンク）', 'Dr.AI HARU丸カバー（大・ブラック）'],
+			en: ['Dr.AI HARU Round Cover (Small / Pink)', 'Dr.AI HARU Round Cover (Small / Black)', 'Dr.AI HARU Round Cover (Large / Pink)', 'Dr.AI HARU Round Cover (Large / Black)']
+		});
+		// どの商品も表記が一意（購入した色・サイズが特定できる）
+		const all = Object.values(names).flatMap((n) => [...n.ja.map((s) => `ja:${s}`), ...n.en.map((s) => `en:${s}`)]);
+		expect(new Set(all).size).toBe(all.length);
 	});
 });

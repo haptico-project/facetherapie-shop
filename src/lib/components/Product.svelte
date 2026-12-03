@@ -6,6 +6,7 @@
 	import type { CartItem } from '$lib/stores/cart';
 	import { fadeInOnLoad } from '$lib/actions/fadeInOnLoad';
 	import VariantSelector from '$lib/components/VariantSelector.svelte';
+	import { displayName } from '$lib/product/variants';
 
 	export let product: Product;
 	/** 同じグループの商品（色・サイズ違い）。単独商品なら空か自分だけ */
@@ -45,7 +46,7 @@
 			<div class="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl bg-surface">
 				<img
 					src={images[selectedImageIndex]}
-					alt={product.name[currentLocale]}
+					alt={displayName(product, currentLocale)}
 					class="max-h-full max-w-full object-contain transition-opacity duration-500 ease-out motion-reduce:transition-none"
 					use:fadeInOnLoad
 				/>
