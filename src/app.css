@@ -75,3 +75,48 @@ a {
 .jp-font {
     @apply font-jp;
 }
+
+/* ===== ページ遷移（View Transitions） ===== */
+/* 本文：旧ページは短く消え、新ページは僅かに下から浮かび上がる */
+::view-transition-old(root) {
+    animation: vt-fade-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+    animation: vt-fade-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ヘッダーは別レイヤーにして、遷移中も静止させる（点滅させない） */
+::view-transition-group(site-header),
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+    animation: none;
+}
+
+@keyframes vt-fade-out {
+    to {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes vt-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* ===== 画像のフェードイン（use:fadeInOnLoad と併用） ===== */
+/* 未読み込みの間だけ透明にする。読み込み後は各要素の opacity 指定（サムネイルの opacity-70 等）に従う */
+img[data-fade]:not(.is-loaded) {
+    opacity: 0;
+}

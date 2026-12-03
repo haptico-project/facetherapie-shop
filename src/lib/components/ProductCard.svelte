@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { cart } from '$lib/stores/cart';
+	import { fadeInOnLoad } from '$lib/actions/fadeInOnLoad';
 	export let product;
 	export let locale: 'ja' | 'en' = 'ja';
 
@@ -18,7 +19,8 @@
 		<img
 			src={product.images[0]}
 			alt={product.name?.[locale] ?? ''}
-			class="aspect-square w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.04]"
+			class="aspect-square w-full object-cover transition-[opacity,transform] duration-700 ease-soft group-hover:scale-[1.04] motion-reduce:transition-none"
+			use:fadeInOnLoad
 		/>
 	</a>
 

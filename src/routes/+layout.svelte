@@ -5,7 +5,21 @@
 	import CartPreview from '$lib/components/CartPreview.svelte';
 	import { locale } from '$lib/i18n';
 	import { onMount } from 'svelte';
+	import { onNavigate } from '$app/navigation';
 	import '../app.css';
+
+	// ページ遷移：View Transitions API で柔らかいクロスフェード（非対応ブラウザ・低モーション設定では即時切替）
+	onNavigate((navigation) => {
+		if (!document.startViewTransition) return;
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+		});
+	});
 
 	import { initAgencyCode, agencyCode, setAgencyCode } from '$lib/agency/agencyCode';
 

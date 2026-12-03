@@ -28,7 +28,7 @@
 </svelte:head>
 
 <header
-	class="sticky top-0 z-50 border-b border-line bg-backgroundColor/85 text-textColor backdrop-blur-md text-[13px]">
+	class="sticky top-0 z-50 border-b border-line bg-backgroundColor/85 text-textColor backdrop-blur-md text-[13px] [view-transition-name:site-header]">
 	<!-- 上部ナビ -->
 	<div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-8 md:py-5">
 		<a href="/" class="font-display text-xl tracking-logo text-ink md:text-2xl">FACETHERAPIE</a>

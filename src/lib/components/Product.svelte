@@ -4,6 +4,7 @@
 	import type { Product } from '$lib/product/Product';
 	import { cart } from '$lib/stores/cart';
 	import type { CartItem } from '$lib/stores/cart';
+	import { fadeInOnLoad } from '$lib/actions/fadeInOnLoad';
 
 	export let product: Product;
 
@@ -40,7 +41,8 @@
 				<img
 					src={images[selectedImageIndex]}
 					alt={product.name[currentLocale]}
-					class="max-h-full max-w-full object-contain"
+					class="max-h-full max-w-full object-contain transition-opacity duration-500 ease-out motion-reduce:transition-none"
+					use:fadeInOnLoad
 				/>
 
 				<!-- オーバーレイのテキスト -->
@@ -58,6 +60,7 @@
 							src={img}
 							alt="thumb"
 							class="h-20 w-20 cursor-pointer rounded-xl bg-surface object-cover ring-1 ring-offset-2 ring-offset-backgroundColor transition-all {selectedImageIndex === i ? 'ring-ink' : 'ring-transparent opacity-70 hover:opacity-100'}"
+							use:fadeInOnLoad
 							on:click={() => selectedImageIndex = i}
 						/>
 					{/each}
@@ -68,7 +71,7 @@
 		<!-- 右カラム：商品情報 -->
 		<div class="flex flex-col gap-8 md:pt-4">
 			<div class="border-b border-line pb-8">
-				<h1 class="font-display text-[28px] leading-snug tracking-wide text-ink md:text-[40px] md:leading-tight">{product.name[currentLocale]}</h1>
+				<h1 lang={currentLocale} class="font-display text-[28px] leading-snug tracking-[0.01em] text-ink [line-break:strict] [text-wrap:balance] [word-break:auto-phrase] md:text-[40px] md:leading-tight">{product.name[currentLocale]}</h1>
 				<p class="price mt-4 text-xl text-color1 md:text-2xl">¥{product.price.toLocaleString()}</p>
 			</div>
 
