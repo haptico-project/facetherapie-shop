@@ -6,6 +6,7 @@
 	import { agencyCode } from '$lib/agency/agencyCode';
 	import { page } from '$app/stores';
 	import { postCheckout } from '$lib/checkoutAccessor';
+	import { displayName } from '$lib/product/variants';
 
 	let currentLocale: 'ja' | 'en' = 'ja';
 	$: locale.subscribe(v => currentLocale = v);
@@ -102,20 +103,20 @@
 				<li class="flex flex-row items-start gap-5 py-7 first:pt-0 sm:gap-8">
 					<img
 						src={item.images[0]}
-						alt={item.name[currentLocale]}
+						alt={displayName(item, currentLocale)}
 						class="h-24 w-24 flex-shrink-0 rounded-2xl bg-surface object-cover sm:h-32 sm:w-32"
 					/>
 
 					<!-- ✅ 商品情報 -->
 					<div class="w-[100%] flex-1 space-y-2 text-sm">
-						<h2 class="text-[15px] font-normal leading-relaxed text-ink">{item.name[currentLocale]}</h2>
+						<h2 class="text-[15px] font-normal leading-relaxed text-ink">{displayName(item, currentLocale)}</h2>
 						<p class="eyebrow normal-case">{item.category?.[currentLocale]}</p>
 
 						<div class="flex flex-wrap items-center gap-4 pt-1">
 							<p class="price text-color1">¥{item.price.toLocaleString()}</p>
 							<select
 								bind:value={item.quantity}
-								on:change={(e) => updateQuantity(item.id, +e.target.value)}
+								on:change={(e) => updateQuantity(item.id, +e.currentTarget.value)}
 								class="field cursor-pointer py-1.5"
 							>
 								{#each Array(99).fill(0).map((_, i) => i + 1) as q}

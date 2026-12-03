@@ -46,7 +46,7 @@ function createCart() {
 			set([]);
 		},
 
-		// ✅ 保存済みアイテムの表示用フィールド（画像・名前・価格）を最新の商品データで引き直す
+		// ✅ 保存済みアイテムの表示用フィールド（画像・名前・価格・バリエーション）を最新の商品データで引き直す
 		refreshFromProducts(products: Product[]) {
 			update((items) => refreshCartItems(items, products));
 		},

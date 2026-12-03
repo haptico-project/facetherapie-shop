@@ -3,6 +3,7 @@
 	import { page } from '$app/stores';
 	import { locale } from '$lib/i18n';
 	import type { CartItem } from '$lib/stores/cart';
+	import { displayName } from '$lib/product/variants';
 
 	let currentLocale: 'ja' | 'en' = 'ja';
 	$: locale.subscribe((v) => (currentLocale = v));
@@ -57,7 +58,7 @@
 				{#each items as item (item.id)}
 					<li class="flex items-center justify-between gap-4 py-2">
 						<div class="text-[13px]">
-							{item.name[currentLocale]}
+							{displayName(item, currentLocale)}
 							<span class="ml-1 text-xs text-muted">x{item.quantity}</span>
 						</div>
 						<div class="flex items-center gap-4">

@@ -34,17 +34,21 @@ test('list shows one card per variant group with a summary of the options', asyn
 test('detail switches between variants (separate product IDs) by swatch and size', async ({ page }) => {
 	await page.goto(`/products/${ROUND_SMALL_PINK}?locale=ja`);
 	const h1 = page.locator('h1.font-display');
-	await expect(h1).toHaveText('Dr.AI HARU丸カバー小（ピンク）');
+	// タイトルはグループ共通の名前（色・サイズはセレクタで示す）
+	await expect(h1).toHaveText('Dr.AI HARU丸カバー');
+	await expect(page.getByTestId('variant-selector')).toContainText('小');
+	await expect(page.getByTestId('variant-selector')).toContainText('ピンク');
 	await expect(page.getByRole('button', { name: 'ピンク' })).toHaveAttribute('aria-pressed', 'true');
 
 	await page.getByRole('button', { name: 'ブラック' }).click();
 	await expect(page).toHaveURL(new RegExp(`/products/${ROUND_SMALL_BLACK}\\?locale=ja$`));
-	await expect(h1).toHaveText('Dr.AI HARU丸カバー小（黒）');
+	await expect(h1).toHaveText('Dr.AI HARU丸カバー');
+	await expect(page.getByTestId('variant-selector')).toContainText('ブラック');
 	await expect(page.locator('main img').first()).toHaveAttribute('src', /丸カバー小黒/);
 
 	await page.getByRole('button', { name: '大', exact: true }).click();
 	await expect(page).toHaveURL(new RegExp(`/products/${ROUND_LARGE_BLACK}`));
-	await expect(h1).toHaveText('Dr.AI HARU丸カバー大（黒）');
+	await expect(h1).toHaveText('Dr.AI HARU丸カバー');
 	await expect(page.locator('p.price').last()).toHaveText('¥8,800');
 
 	// カートには選んだバリエーションの ID がそのまま入る（既存のカート処理）
@@ -54,6 +58,10 @@ test('detail switches between variants (separate product IDs) by swatch and size
 	// 切替は履歴を増やさない（戻ると詳細に入る前のページ）
 	await page.goBack();
 	await expect(page).not.toHaveURL(/\/products\/price_/);
+
+	// カートの表記は「商品名＋バリエーション」（タイトルから外した色・サイズはここで分かる）
+	await page.goto('/cart?locale=ja');
+	await expect(page.locator('main h2', { hasText: 'Dr.AI HARU丸カバー（大・ブラック）' })).toBeVisible();
 });
 
 test('a product without variants shows no selector', async ({ page }) => {
