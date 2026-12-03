@@ -6,6 +6,7 @@
 	import { fetchProducts } from '$lib/product/ProductFetcher';
 	import type { Product } from '$lib/product/Product';
 	import { resolveCategory, filterByCategory } from '$lib/product/category';
+	import { groupForList } from '$lib/product/variants';
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import { get } from 'svelte/store';
 	import { agencyCode } from '$lib/agency/agencyCode';
@@ -26,6 +27,9 @@
 
 	// 絞り込み
 	$: filtered = filterByCategory(allProducts, selectedCategory, currentLocale);
+
+	// 色・サイズ違いのグループは 1 枚のカードにまとめる（代表＝表示対象の中でデータ順が最初の商品）
+	$: entries = groupForList(filtered);
 
 	onMount(async () => {
 		const code = get(agencyCode) as string;
@@ -129,14 +133,14 @@
 	{#if filtered.length > 0}
 		{#if view === 'list'}
 			<div class="divide-y divide-line border-y border-line">
-				{#each filtered as product (product.id)}
-					<ProductCard {product} locale={currentLocale} variant="row" />
+				{#each entries as { product, members } (product.id)}
+					<ProductCard {product} {members} locale={currentLocale} variant="row" />
 				{/each}
 			</div>
 		{:else}
 			<div class="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 md:gap-y-12 lg:grid-cols-4">
-				{#each filtered as product (product.id)}
-					<ProductCard {product} locale={currentLocale} variant="compact" />
+				{#each entries as { product, members } (product.id)}
+					<ProductCard {product} {members} locale={currentLocale} variant="compact" />
 				{/each}
 			</div>
 		{/if}

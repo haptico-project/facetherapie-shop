@@ -5,6 +5,7 @@
 	import { fetchProducts } from '$lib/product/ProductFetcher';
 	import type { Product } from '$lib/product/Product';
 	import ProductCard from '$lib/components/ProductCard.svelte';
+	import { groupForList } from '$lib/product/variants';
 	import { get } from 'svelte/store';
 
 	let currentLocale: 'ja' | 'en' = 'ja';
@@ -46,8 +47,8 @@
 				<span class="h-px flex-1 bg-line" aria-hidden="true"></span>
 			</div>
 			<div class="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2">
-				{#each products as product}
-					<ProductCard {product} locale={currentLocale} />
+				{#each groupForList(products) as { product, members } (product.id)}
+					<ProductCard {product} {members} locale={currentLocale} />
 				{/each}
 			</div>
 		</section>
