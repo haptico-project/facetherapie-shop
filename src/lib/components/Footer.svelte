@@ -12,9 +12,9 @@
 	$: shopCode = get(agencyCode);
 </script>
 
-<footer class={`text-sm text-center py-8 sm:py-12 ${path === '/cart' ? 'pb-24' : 'pb-12'} mt-12`}>
+<footer class={`mt-16 text-center text-xs tracking-wider text-muted ${shouldHideFooter ? '' : 'border-t border-line bg-surface/60'} ${path === '/cart' ? 'pb-24' : 'pb-12'} pt-12 sm:pt-16`}>
 	{#if !shouldHideFooter}
-		<div class="max-w-4xl mx-auto">
+		<div class="mx-auto max-w-4xl px-4">
 			<!--{#if shopCode}-->
 			<!--	<a href={`https://liff.line.me/2007233135-vxLAjokB?shopCode=${shopCode}`}>お問い合わせ</a>-->
 			<!--{/if}-->

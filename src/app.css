@@ -2,12 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    @apply bg-backgroundColor text-textColor font-en;
+@layer base {
+    body {
+        @apply bg-backgroundColor text-textColor font-en antialiased;
+        letter-spacing: 0.03em;
+        line-height: 1.75;
+        font-feature-settings: 'palt' 1;
+    }
+
+    h1,
+    h2,
+    h3 {
+        letter-spacing: 0.04em;
+    }
+
+    ::selection {
+        @apply bg-color2 text-ink;
+    }
 }
 
 a {
     @apply text-linkColor;
+}
+
+@layer components {
+    /* 主ボタン：ウォームブラックのピル。ホバーでローズへ */
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-8 py-3.5 text-[13px] font-medium tracking-label text-white transition-colors duration-300 ease-soft hover:bg-color1 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    /* 枠線ボタン：ホバーで塗り */
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/80 px-6 py-2.5 text-[12px] font-medium tracking-label text-ink transition-colors duration-300 ease-soft hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    /* 小見出し（英字ラベル風） */
+    .eyebrow {
+        @apply text-[11px] font-medium uppercase tracking-label text-muted;
+    }
+
+    /* セレクト・入力の共通見た目 */
+    .field {
+        @apply rounded-full border border-line bg-white px-4 py-2 text-sm text-textColor outline-none transition focus:border-ink/60 focus:ring-2 focus:ring-color2;
+    }
+
+    /* 価格表示 */
+    .price {
+        @apply font-en tabular-nums tracking-wide;
+    }
 }
 
 .text-color {
@@ -32,4 +74,49 @@ a {
 
 .jp-font {
     @apply font-jp;
+}
+
+/* ===== ページ遷移（View Transitions） ===== */
+/* 本文：旧ページは短く消え、新ページは僅かに下から浮かび上がる */
+::view-transition-old(root) {
+    animation: vt-fade-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+    animation: vt-fade-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ヘッダーは別レイヤーにして、遷移中も静止させる（点滅させない） */
+::view-transition-group(site-header),
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+    animation: none;
+}
+
+@keyframes vt-fade-out {
+    to {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes vt-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* ===== 画像のフェードイン（use:fadeInOnLoad と併用） ===== */
+/* 未読み込みの間だけ透明にする。読み込み後は各要素の opacity 指定（サムネイルの opacity-70 等）に従う */
+img[data-fade]:not(.is-loaded) {
+    opacity: 0;
 }

@@ -1,5 +1,6 @@
 import { writable } from 'svelte/store';
 import type { Product } from '$lib/product/Product';
+import { refreshCartItems } from '$lib/stores/cartRefresh';
 
 export interface CartItem extends Product {
 	quantity: number;
@@ -43,6 +44,11 @@ function createCart() {
 		// ✅ カートを空に
 		clear() {
 			set([]);
+		},
+
+		// ✅ 保存済みアイテムの表示用フィールド（画像・名前・価格）を最新の商品データで引き直す
+		refreshFromProducts(products: Product[]) {
+			update((items) => refreshCartItems(items, products));
 		},
 
 		// ✅ 数量の明示的更新

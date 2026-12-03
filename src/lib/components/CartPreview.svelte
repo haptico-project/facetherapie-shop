@@ -25,16 +25,17 @@
 </script>
 
 {#if items.length > 0 && !isCartPage}
-	<section class="bg-white border-b border-color2 px-4 pt-4 pb-4 shadow-sm font-serif text-sm text-textColor transition-all duration-300">
+	<section class="border-b border-line bg-color2/50 px-4 py-3 text-sm text-textColor transition-all duration-300 md:px-8">
+		<div class="mx-auto max-w-7xl">
 		<!-- ✅ トップバー（小計と矢印） -->
-		<div class="flex justify-between items-center">
-			<p class="text-base font-medium">
+		<div class="flex items-center justify-between">
+			<p class="price text-[13px] tracking-wider text-ink">
 				{currentLocale === 'ja' ? 'カート内小計' : 'Subtotal in cart'} ¥{total.toLocaleString()}
 			</p>
 			<!-- 鈍角トグル矢印（SVG版） -->
 			<button
 				on:click={toggle}
-				class="w-6 h-6 rounded-full border border-color1 flex items-center justify-center text-color1 hover:bg-color2 transition"
+				class="flex h-7 w-7 items-center justify-center rounded-full border border-ink/30 text-ink transition-colors hover:bg-white"
 				aria-label="Toggle Cart"
 			>
 				{#if isOpen}
@@ -52,17 +53,17 @@
 
 		<!-- ✅ 開閉エリア（商品一覧＋リンク） -->
 		<div class={`overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-[1000px] mt-4' : 'max-h-0'}`}>
-			<ul class="space-y-2">
+			<ul class="divide-y divide-line/80">
 				{#each items as item (item.id)}
-					<li class="flex justify-between items-center border-b border-gray-100 pb-1">
-						<div>
+					<li class="flex items-center justify-between gap-4 py-2">
+						<div class="text-[13px]">
 							{item.name[currentLocale]}
-							<span class="ml-1 text-xs text-gray-500">x{item.quantity}</span>
+							<span class="ml-1 text-xs text-muted">x{item.quantity}</span>
 						</div>
-						<div class="flex gap-3 items-center">
-							<p class="text-sm">¥{(item.price * item.quantity).toLocaleString()}</p>
+						<div class="flex items-center gap-4">
+							<p class="price text-[13px]">¥{(item.price * item.quantity).toLocaleString()}</p>
 							<button
-								class="text-xs text-red-500 hover:underline"
+								class="text-xs text-muted underline decoration-line underline-offset-4 transition-colors hover:text-color1"
 								on:click={() => removeItem(item.id)}
 							>
 								{currentLocale === 'ja' ? '削除' : 'Remove'}
@@ -72,11 +73,12 @@
 				{/each}
 			</ul>
 
-			<div class="mt-4 text-right">
-				<a href="/cart" class="text-sm text-linkColor underline hover:opacity-80 transition">
+			<div class="mt-3 pb-1 text-right">
+				<a href="/cart" class="btn-outline px-5 py-2 text-[11px]">
 					{currentLocale === 'ja' ? 'カートの中を見る' : 'View Cart'}
 				</a>
 			</div>
+		</div>
 		</div>
 	</section>
 {/if}

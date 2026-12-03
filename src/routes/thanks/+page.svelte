@@ -11,11 +11,11 @@
 	})
 </script>
 
-<div class="max-w-2xl mx-auto px-6 py-16 text-textColor font-serif text-center">
-	<h1 class="text-2xl md:text-3xl font-light mb-6">
+<div class="mx-auto max-w-2xl px-6 py-24 text-center text-textColor">
+	<h1 class="mb-6 font-display text-3xl tracking-wide text-ink md:text-[40px] md:leading-tight">
 		{currentLocale === 'ja' ? 'お買い上げありがとうございます。' : 'Thank you for your purchase!'}
 	</h1>
-	<p class="text-sm md:text-base text-textColor/80 mb-10 leading-relaxed">
+	<p class="mb-12 text-sm leading-loose text-textColor/80 md:text-base">
 		{currentLocale === 'ja'
 			? 'ご注文が完了しました。'
 			: 'Your order has been completed.'}
@@ -23,7 +23,7 @@
 
 	<a
 		href="/"
-		class="inline-block text-sm text-white bg-color1 hover:opacity-90 transition px-6 py-3 rounded"
+		class="btn-primary px-10"
 	>
 		{currentLocale === 'ja' ? 'トップページへ戻る' : 'Return to Home'}
 	</a>

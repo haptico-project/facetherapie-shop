@@ -16,5 +16,5 @@
 {#if product}
 	<ProductComponent {product} />
 {:else}
-	<p class="text-center py-24 text-gray-500 font-serif">商品が見つかりませんでした。</p>
+	<p class="py-24 text-center text-sm text-muted">商品が見つかりませんでした。</p>
 {/if}

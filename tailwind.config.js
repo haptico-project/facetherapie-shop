@@ -4,16 +4,21 @@ export default {
 	theme: {
 		extend: {
 			colors: {
-				color1: '#C97D7D',        // 主役ピンク
-				color2: '#F3E8E7',        // 背景ピンク
-				color3: '#B79C6B',        // ゴールドアクセント
-				textColor: '#3D2E2E',     // 本文ブラウン
-				linkColor: '#3D2E2E',     // 控えめピンク（リンク）
-				backgroundColor: '#FFFFFF' // 全体背景白
+				color1: '#9C5E58',        // 主役ローズ（深めのくすみローズ：価格・アクセント）
+				color2: '#F3ECE6',        // 面のブラッシュ（淡いベージュピンク）
+				color3: '#B39A6B',        // ゴールドアクセント（細線・装飾）
+				textColor: '#2A2422',     // 本文（ウォームブラック）
+				linkColor: '#2A2422',     // リンク
+				backgroundColor: '#FBF9F6', // 全体背景（アイボリー）
+				ink: '#1F1A18',           // ボタン・ロゴ等の最も濃い色
+				muted: '#7A6F6A',         // 補助テキスト
+				line: '#E6DED7',          // 罫線
+				surface: '#F4EFEA'        // 画像背景・カード面
 			},
 			fontFamily: {
-				en: ['Spartan', 'sans-serif'],
-				jp: ['Noto Sans JP', 'sans-serif']
+				en: ['Jost', '"Noto Sans JP"', '"Hiragino Sans"', 'sans-serif'],
+				jp: ['"Noto Sans JP"', '"Hiragino Sans"', 'sans-serif'],
+				display: ['"Cormorant Garamond"', '"Shippori Mincho"', '"Hiragino Mincho ProN"', 'serif']
 			},
 			fontSize: {
 				xs: '.75rem',
@@ -26,6 +31,13 @@ export default {
 				'4xl': '2.25rem',
 				'5xl': '3rem',
 				'6xl': '4rem'
+			},
+			letterSpacing: {
+				label: '0.18em',
+				logo: '0.32em'
+			},
+			transitionTimingFunction: {
+				soft: 'cubic-bezier(0.22, 1, 0.36, 1)'
 			}
 		}
 	},

@@ -19,30 +19,33 @@
 </script>
 
 {#if ready}
-	<div class="bg-backgroundColor text-textColor font-serif" transition:fade>
+	<div class="bg-backgroundColor text-textColor" transition:fade>
 		<!-- Hero Section -->
-		<section class="max-w-7xl mx-auto md:px-6 md:pt-8 pb-12">
-			<div class="w-full aspect-[3/2] overflow-hidden shadow-sm">
-				<img src="/images/top.jpg"
+		<section class="mx-auto max-w-7xl pb-16 md:px-8 md:pt-8 md:pb-24">
+			<div class="aspect-[3/2] w-full overflow-hidden bg-surface md:rounded-[28px]">
+				<img src="/images/top.webp"
 						 alt="facetherapie Hero"
-						 class="w-full h-full object-cover object-center" />
+						 class="h-full w-full object-cover object-center" />
 			</div>
-			<div class="mt-12 text-center">
-				<p class="mt-4 text-base md:text-lg text-textColor opacity-80">{t('hero.subtitle')}</p>
-				<h1 class="text-3xl md:text-4xl font-light tracking-wide text-textColor">{t('hero.title')}</h1>
+			<div class="mt-12 px-6 text-center md:mt-16">
+				<p class="eyebrow mt-4 mb-5 normal-case">{t('hero.subtitle')}</p>
+				<h1 class="font-display text-[28px] leading-snug tracking-wide text-ink md:text-5xl md:leading-tight">{t('hero.title')}</h1>
 				<a href="/products"
-					 class="inline-block mt-6 text-sm text-linkColor border-b border-color3 hover:opacity-70 transition">
+					 class="btn-outline mt-10 px-10 py-3">
 					{t('hero.link')}
 				</a>
 			</div>
 		</section>
 
 		<!-- 商品セクション -->
-		<section class="max-w-6xl mx-auto px-6 pb-24">
-			<h2 class="text-xl md:text-2xl font-light tracking-wide border-b border-color3 pb-4 mb-10 text-textColor">
-				{t('section.new')}
-			</h2>
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+		<section class="mx-auto max-w-6xl px-4 pb-28 md:px-8">
+			<div class="mb-10 flex items-center gap-6 md:mb-14">
+				<h2 class="font-display text-2xl tracking-wide text-ink md:text-3xl">
+					{t('section.new')}
+				</h2>
+				<span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+			</div>
+			<div class="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2">
 				{#each products as product}
 					<ProductCard {product} locale={currentLocale} />
 				{/each}

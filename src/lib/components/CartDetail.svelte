@@ -77,15 +77,15 @@
 </script>
 
 
-<div class="max-w-4xl mx-auto px-4 py-8 font-serif text-textColor pb-32 md:pb-12">
-	<div class="flex justify-between items-center mb-8">
-		<h1 class="text-2xl font-light">
+<div class="mx-auto max-w-5xl px-4 pb-44 pt-6 text-textColor md:px-8 md:pb-16 md:pt-8">
+	<div class="mb-10 flex items-end justify-between border-b border-line pb-6">
+		<h1 class="font-display text-3xl tracking-wide text-ink md:text-[44px] md:leading-tight">
 			{currentLocale === 'ja' ? 'カートの中身' : 'Your Cart'}
 		</h1>
 		{#if items.length > 0}
 			<button
 				on:click={clearCart}
-				class="text-sm text-red-500 hover:underline"
+				class="text-xs tracking-wider text-muted underline decoration-line underline-offset-4 transition-colors hover:text-color1 hover:decoration-color1"
 			>
 				{currentLocale === 'ja' ? 'カートを空にする' : 'Clear Cart'}
 			</button>
@@ -93,30 +93,30 @@
 	</div>
 
 	{#if items.length === 0}
-		<p class="text-gray-500 text-sm">
+		<p class="py-16 text-center text-sm text-muted">
 			{currentLocale === 'ja' ? 'カートは空です。' : 'Your cart is empty.'}
 		</p>
 	{:else}
-		<ul class="space-y-8">
+		<ul class="divide-y divide-line">
 			{#each items as item (item.id)}
-				<li class="flex flex-col sm:flex-row gap-4 items-start border-b border-gray-100 pb-6">
+				<li class="flex flex-row items-start gap-5 py-7 first:pt-0 sm:gap-8">
 					<img
 						src={item.images[0]}
 						alt={item.name[currentLocale]}
-						class="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded border flex-shrink-0"
+						class="h-24 w-24 flex-shrink-0 rounded-2xl bg-surface object-cover sm:h-32 sm:w-32"
 					/>
 
 					<!-- ✅ 商品情報 -->
-					<div class="flex-1 text-sm space-y-2 w-[100%] ">
-						<h2 class="font-medium text-base">{item.name[currentLocale]}</h2>
-						<p class="text-gray-500">{item.category?.[currentLocale]}</p>
+					<div class="w-[100%] flex-1 space-y-2 text-sm">
+						<h2 class="text-[15px] font-normal leading-relaxed text-ink">{item.name[currentLocale]}</h2>
+						<p class="eyebrow normal-case">{item.category?.[currentLocale]}</p>
 
-						<div class="flex items-center gap-3 flex-wrap">
-							<p class="text-color1">¥{item.price.toLocaleString()}</p>
+						<div class="flex flex-wrap items-center gap-4 pt-1">
+							<p class="price text-color1">¥{item.price.toLocaleString()}</p>
 							<select
 								bind:value={item.quantity}
 								on:change={(e) => updateQuantity(item.id, +e.target.value)}
-								class="border rounded px-2 py-1 text-sm"
+								class="field cursor-pointer py-1.5"
 							>
 								{#each Array(99).fill(0).map((_, i) => i + 1) as q}
 									<option value={q}>{q}</option>
@@ -125,14 +125,14 @@
 						</div>
 
 						<!-- ✅ 小計と削除：右寄せ -->
-						<div class="flex justify-between items-center mt-1">
-							<p class="text-gray-600">
+						<div class="mt-1 flex items-center justify-between pt-1">
+							<p class="price text-muted">
 								{currentLocale === 'ja' ? '小計' : 'Subtotal'}: ¥{(item.price * item.quantity).toLocaleString()}
 							</p>
 							<div class="ml-auto">
 								<button
 									on:click={() => removeItem(item.id)}
-									class="text-xs text-red-500 hover:underline"
+									class="text-xs tracking-wider text-muted underline decoration-line underline-offset-4 transition-colors hover:text-color1 hover:decoration-color1"
 								>
 									{currentLocale === 'ja' ? '削除' : 'Remove'}
 								</button>
@@ -145,14 +145,14 @@
 		</ul>
 
 		<!-- ✅ 合計と決済ボタン -->
-		<div class="hidden md:block mt-12 border-t pt-6">
-			<p class="text-lg font-medium mb-4">
+		<div class="mt-12 hidden rounded-3xl bg-surface px-10 py-8 md:block">
+			<p class="price mb-1 text-xl text-ink">
 				{currentLocale === 'ja' ? '小計' : 'Subtotal'}: ¥{total.toLocaleString()}
 			</p>
-			<span style="font-size: 12px;">({currentLocale === 'ja' ? '22,000円以上で送料無料' : 'Free shipping for orders over 22,000 yen'})</span>
+			<span class="mb-6 block text-xs tracking-wider text-muted">({currentLocale === 'ja' ? '22,000円以上で送料無料' : 'Free shipping for orders over 22,000 yen'})</span>
 			<button
 				on:click={goToCheckout}
-				class="w-full bg-color1 text-white py-3 rounded hover:opacity-90 transition text-sm flex justify-center items-center"
+				class="btn-primary w-full py-4"
 				disabled={isProcessing}
 			>
 				{#if isProcessing}
@@ -172,15 +172,15 @@
 
 <!-- ✅ フッター固定ボタン（モバイル時のみ） -->
 {#if items.length > 0}
-	<div class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 px-4 py-4 shadow-md md:hidden">
-		<div class="max-w-4xl mx-auto flex flex-col gap-3">
-			<p class="text-base font-medium text-textColor">
+	<div class="fixed bottom-0 left-0 right-0 z-50 border-t border-line bg-white/95 px-4 pb-5 pt-4 shadow-[0_-10px_30px_-20px_rgba(31,26,24,0.3)] backdrop-blur md:hidden">
+		<div class="mx-auto flex max-w-4xl flex-col gap-1">
+			<p class="price text-base text-ink">
 				{currentLocale === 'ja' ? '小計' : 'Subtotal'}: ¥{total.toLocaleString()}
 			</p>
-			<span style="font-size: 12px;">({currentLocale === 'ja' ? '22,000円以上で送料無料' : 'Free shipping for orders over 22,000 yen'})</span>
+			<span class="mb-2 block text-[11px] tracking-wider text-muted">({currentLocale === 'ja' ? '22,000円以上で送料無料' : 'Free shipping for orders over 22,000 yen'})</span>
 			<button
 				on:click={goToCheckout}
-				class="w-full bg-color1 text-white py-3 rounded hover:opacity-90 transition text-sm flex justify-center items-center"
+				class="btn-primary w-full py-4"
 				disabled={isProcessing}
 			>
 				{#if isProcessing}
@@ -198,4 +198,3 @@
 		</div>
 	</div>
 {/if}
-

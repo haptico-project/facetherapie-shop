@@ -11,7 +11,7 @@
     },
     "price": 165000,
     "images": [
-      "/images/products/drai.jpg"
+      "/images/products/drai.webp"
     ],
     "category": {
       "ja": "Dr.AI本体",
@@ -45,7 +45,7 @@
       "en": "Pink round cover with elastic band for Dr.AI."
     },
     "price": 3980,
-    "images": ["/images/products/noimage.png"],
+    "images": ["/images/products/noimage.webp"],
     "category": {
       "ja": "Dr.AIアクセサリ",
       "en": "Dr.AI Accessory"
@@ -64,7 +64,7 @@
       "en": "White round cover with elastic band for Dr.AI."
     },
     "price": 3980,
-    "images": ["/images/products/noimage.png"],
+    "images": ["/images/products/noimage.webp"],
     "category": {
       "ja": "Dr.AIアクセサリ",
       "en": "Dr.AI Accessory"
@@ -83,7 +83,7 @@
       "en": "Black round cover with elastic band for Dr.AI."
     },
     "price": 3980,
-    "images": ["/images/products/noimage.png"],
+    "images": ["/images/products/noimage.webp"],
     "category": {
       "ja": "Dr.AIアクセサリ",
       "en": "Dr.AI Accessory"
@@ -102,7 +102,7 @@
       "en": "Long cover compatible with Dr.AI vibration device."
     },
     "price": 3980,
-    "images": ["/images/products/noimage.png"],
+    "images": ["/images/products/noimage.webp"],
     "category": {
       "ja": "Dr.AIアクセサリ",
       "en": "Dr.AI Accessory"
@@ -121,7 +121,7 @@
       "en": "Reusable adzuki bean heat pack for Dr.AI."
     },
     "price": 5500,
-    "images": ["/images/products/noimage.png"],
+    "images": ["/images/products/noimage.webp"],
     "category": {
       "ja": "Dr.AIアクセサリ",
       "en": "Dr.AI Accessory"
@@ -140,7 +140,7 @@
       "en": "Cable to connect the vibration device to Dr.AI."
     },
     "price": 880,
-    "images": ["/images/products/noimage.png"],
+    "images": ["/images/products/noimage.webp"],
     "category": {
       "ja": "Dr.AIアクセサリ",
       "en": "Dr.AI Accessory"
@@ -159,7 +159,7 @@
       "en": "Special vibration sheet for use with Dr.AI device."
     },
     "price": 8800,
-    "images": ["/images/products/noimage.png"],
+    "images": ["/images/products/noimage.webp"],
     "category": {
       "ja": "Dr.AIアクセサリ",
       "en": "Dr.AI Accessory"
@@ -178,7 +178,7 @@
       "en": "Exclusive whitening gel pack for use with Dr.AI."
     },
     "price": 16500,
-    "images": ["/images/products/noimage.png"],
+    "images": ["/images/products/noimage.webp"],
     "category": {
       "ja": "Dr.AIアクセサリ",
       "en": "Dr.AI Accessory"
@@ -197,7 +197,7 @@
       "en": "Trial set of cosmetics for skin texture improvement."
     },
     "price": 1650,
-    "images": ["/images/products/noimage.png"],
+    "images": ["/images/products/noimage.webp"],
     "category": {
       "ja": "Dr.AIアクセサリ",
       "en": "Dr.AI Accessory"
