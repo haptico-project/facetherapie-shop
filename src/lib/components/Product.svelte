@@ -27,8 +27,10 @@
 		isLoading = false;
 	}
 
-	const images = product.images;
+	// 同じルート内で別の商品に遷移したときも追随する（コンポーネントは再利用されるため）
+	$: images = product.images;
 	let selectedImageIndex = 0;
+	$: product.id, (selectedImageIndex = 0);
 </script>
 
 <!-- ✅ フェードイン適用 -->
