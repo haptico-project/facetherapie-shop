@@ -3,6 +3,8 @@
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import CartPreview from '$lib/components/CartPreview.svelte';
+	import { cart } from '$lib/stores/cart';
+	import { fetchProducts } from '$lib/product/ProductFetcher';
 	import { locale } from '$lib/i18n';
 	import { onMount } from 'svelte';
 	import { onNavigate } from '$app/navigation';
@@ -31,6 +33,11 @@
 
 	onMount(() => {
 		initAgencyCode();
+
+		// 保存済みカートの画像パス・名前・価格を最新の商品データに合わせる（旧 .jpg パス対策）
+		fetchProducts()
+			.then((products) => cart.refreshFromProducts(products))
+			.catch((err) => console.error(err));
 
 		const urlParams = new URLSearchParams(window.location.search);
 		const param = urlParams.get('locale');
