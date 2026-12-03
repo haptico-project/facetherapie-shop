@@ -5,6 +5,7 @@
 	import { fetchProducts } from '$lib/product/ProductFetcher';
 	import type { Product } from '$lib/product/Product';
 	import ProductCard from '$lib/components/ProductCard.svelte';
+	import { heroScroll } from '$lib/actions/heroScroll';
 	import { get } from 'svelte/store';
 
 	let currentLocale: 'ja' | 'en' = 'ja';
@@ -22,10 +23,13 @@
 	<div class="bg-backgroundColor text-textColor" transition:fade>
 		<!-- Hero Section -->
 		<section class="mx-auto max-w-7xl pb-16 md:px-8 md:pt-8 md:pb-24">
-			<div class="aspect-[3/2] w-full overflow-hidden bg-surface md:rounded-[28px]">
-				<img src="/images/top.webp"
-						 alt="facetherapie Hero"
-						 class="h-full w-full object-cover object-center" />
+			<!-- 外側は計測用（変形しない）。内側のカードだけがスクロールで縮小＋フェード -->
+			<div use:heroScroll>
+				<div class="aspect-[3/2] w-full overflow-hidden bg-surface md:rounded-[28px]">
+					<img src="/images/top.webp"
+							 alt="facetherapie Hero"
+							 class="h-full w-full object-cover object-center" />
+				</div>
 			</div>
 			<div class="mt-12 px-6 text-center md:mt-16">
 				<p class="eyebrow mt-4 mb-5 normal-case">{t('hero.subtitle')}</p>
