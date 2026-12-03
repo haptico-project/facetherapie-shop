@@ -13,34 +13,34 @@
 	};
 </script>
 
-<div class="group border rounded overflow-hidden hover:shadow-md transition bg-white flex flex-col">
-	<a href={`/products/${product.id}`} class="block">
+<div class="group flex flex-col">
+	<a href={`/products/${product.id}`} class="block overflow-hidden rounded-2xl bg-surface">
 		<img
 			src={product.images[0]}
 			alt={product.name?.[locale] ?? ''}
-			class="w-full h-64 object-cover"
+			class="aspect-square w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.04]"
 		/>
 	</a>
 
-	<div class="p-4 flex flex-col gap-2 flex-1">
-		<h3 class="text-lg font-light group-hover:underline">
-			{product.name?.[locale] ?? '―'}
-		</h3>
-		<p class="text-sm text-gray-500">
+	<div class="flex flex-1 flex-col gap-1.5 pt-5">
+		<p class="eyebrow normal-case">
 			{product.category?.[locale] ?? '―'}
 		</p>
-		<p class="mt-1 text-color1 font-medium">
+		<h3 class="text-[15px] font-normal leading-relaxed text-ink underline-offset-4 decoration-line group-hover:underline">
+			{product.name?.[locale] ?? '―'}
+		</h3>
+		<p class="price mt-1 mb-4 text-[15px] text-color1">
 			¥{product.price.toLocaleString()}
 		</p>
 
 		<!-- カートに追加ボタン -->
 		<button
-			class="mt-auto text-sm text-white bg-color1 hover:opacity-90 rounded py-2 px-4 transition flex items-center justify-center gap-2 disabled:opacity-50"
+			class="btn-outline mt-auto w-full"
 			on:click={addToCart}
 			disabled={isLoading}
 		>
 			{#if isLoading}
-				<svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+				<svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
 					<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
 					<path class="opacity-75" fill="currentColor"
 								d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 00-8 8h4z"></path>

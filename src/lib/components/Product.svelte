@@ -31,22 +31,22 @@
 </script>
 
 <!-- ✅ フェードイン適用 -->
-<div class="bg-backgroundColor text-textColor font-serif" transition:fade={{ duration: 400 }}>
-	<div class="max-w-7xl mx-auto px-4 md:py-12 sm:py-4 grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="bg-backgroundColor text-textColor" transition:fade={{ duration: 400 }}>
+	<div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-32 sm:py-4 md:grid-cols-2 md:gap-16 md:px-8 md:py-10 lg:gap-24">
 		<!-- 左カラム：画像ギャラリー -->
-		<div class="space-y-6 mt-4">
+		<div class="mt-4 space-y-4">
 			<!-- メイン画像の枠（高さは画面サイズで変更） -->
-			<div class="relative w-full h-[300px] bg-black flex items-center justify-center rounded border overflow-hidden">
+			<div class="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl bg-surface">
 				<img
 					src={images[selectedImageIndex]}
 					alt={product.name[currentLocale]}
-					class="max-w-full max-h-full object-contain"
+					class="max-h-full max-w-full object-contain"
 				/>
 
 				<!-- オーバーレイのテキスト -->
-				<div class="absolute top-4 left-4 bg-black/60 text-white p-2 rounded text-sm sm:hidden">
-					<h1 class="text-base font-semibold">{product.name[currentLocale]}</h1>
-					<p class="text-sm font-medium">¥{product.price.toLocaleString()}</p>
+				<div class="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/85 px-4 py-3 text-sm text-ink shadow-sm backdrop-blur sm:hidden">
+					<h1 class="text-[15px] font-medium leading-snug">{product.name[currentLocale]}</h1>
+					<p class="price mt-0.5 text-sm text-color1">¥{product.price.toLocaleString()}</p>
 				</div>
 			</div>
 
@@ -57,7 +57,7 @@
 						<img
 							src={img}
 							alt="thumb"
-							class="w-20 h-20 object-cover rounded border cursor-pointer transition-all {selectedImageIndex === i ? 'border-color1' : 'border-gray-200'}"
+							class="h-20 w-20 cursor-pointer rounded-xl bg-surface object-cover ring-1 ring-offset-2 ring-offset-backgroundColor transition-all {selectedImageIndex === i ? 'ring-ink' : 'ring-transparent opacity-70 hover:opacity-100'}"
 							on:click={() => selectedImageIndex = i}
 						/>
 					{/each}
@@ -66,33 +66,33 @@
 		</div>
 
 		<!-- 右カラム：商品情報 -->
-		<div class="flex flex-col gap-6">
-			<div>
-				<h1 class="text-2xl md:text-3xl font-light tracking-wide">{product.name[currentLocale]}</h1>
-				<p class="mt-2 text-lg font-semibold text-color1">¥{product.price.toLocaleString()}</p>
+		<div class="flex flex-col gap-8 md:pt-4">
+			<div class="border-b border-line pb-8">
+				<h1 class="font-display text-[28px] leading-snug tracking-wide text-ink md:text-[40px] md:leading-tight">{product.name[currentLocale]}</h1>
+				<p class="price mt-4 text-xl text-color1 md:text-2xl">¥{product.price.toLocaleString()}</p>
 			</div>
 
-			<p class="text-sm text-textColor/80 leading-relaxed whitespace-pre-wrap">
+			<p class="whitespace-pre-wrap text-sm leading-loose text-textColor/80">
 				{product.description[currentLocale]}
 			</p>
 
 			{#if product.contents?.[currentLocale]?.length}
-				<div>
-					<h2 class="text-sm font-semibold mb-1">
+				<div class="rounded-2xl bg-surface px-6 py-5">
+					<h2 class="eyebrow mb-3 normal-case">
 						{currentLocale === 'ja' ? 'セット内容' : 'Included Items'}
 					</h2>
-					<ul class="list-disc list-inside text-sm text-textColor/90">
+					<ul class="space-y-1.5 text-sm text-textColor/90">
 						{#each product.contents[currentLocale] as item}
-							<li>{item}</li>
+							<li class="flex gap-3 before:mt-[0.7em] before:h-px before:w-3 before:shrink-0 before:bg-color3 before:content-['']">{item}</li>
 						{/each}
 					</ul>
 				</div>
 			{/if}
 
 			<!-- 数量選択 -->
-			<div class="flex items-center gap-3">
-				<label for="qty" class="text-sm">{currentLocale === 'ja' ? '数量' : 'Quantity'}</label>
-				<select id="qty" bind:value={quantity} class="border rounded px-2 py-1 text-sm">
+			<div class="flex items-center gap-4">
+				<label for="qty" class="eyebrow normal-case">{currentLocale === 'ja' ? '数量' : 'Quantity'}</label>
+				<select id="qty" bind:value={quantity} class="field min-w-[88px] cursor-pointer">
 					{#each Array(10).fill(0).map((_, i) => i + 1) as q}
 						<option value={q}>{q}</option>
 					{/each}
@@ -101,7 +101,7 @@
 
 			<!-- 警告 -->
 			{#if alreadyInCart}
-				<p class="text-xs text-orange-600">
+				<p class="rounded-xl border border-color1/20 bg-color2/60 px-4 py-2.5 text-xs text-color1">
 					{currentLocale === 'ja'
 						? 'この商品はすでにカートに追加されています。'
 						: 'This item is already in your cart.'}
@@ -109,10 +109,10 @@
 			{/if}
 
 			<!-- スマホ：下部固定 -->
-			<div class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 px-4 py-4 sm:hidden">
+			<div class="fixed bottom-0 left-0 right-0 z-50 border-t border-line bg-white/95 px-4 pb-5 pt-3 backdrop-blur sm:hidden">
 				<button
 					on:click={handleAddToCart}
-					class="w-full bg-color1 text-white py-3 px-6 rounded hover:opacity-90 transition text-sm tracking-wide flex items-center justify-center gap-2"
+					class="btn-primary w-full py-4"
 					disabled={isLoading}
 				>
 					{#if isLoading}
@@ -124,10 +124,10 @@
 			</div>
 
 			<!-- PC：通常ボタン -->
-			<div class="pt-6 mt-auto hidden sm:block">
+			<div class="mt-auto hidden pt-2 sm:block">
 				<button
 					on:click={handleAddToCart}
-					class="w-full bg-color1 text-white py-3 px-6 rounded hover:opacity-90 transition text-sm tracking-wide flex items-center justify-center gap-2"
+					class="btn-primary w-full py-4"
 					disabled={isLoading}
 				>
 					{#if isLoading}

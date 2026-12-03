@@ -56,16 +56,16 @@
 	}
 </script>
 
-<div class="max-w-7xl mx-auto px-4 mt-4 md:py-12 sm:py-4 font-serif text-textColor">
+<div class="mx-auto mt-4 max-w-7xl px-4 pb-24 text-textColor sm:py-4 md:px-8 md:py-10">
 
-	<h1 class="text-2xl font-light mb-6">
+	<h1 class="mb-8 font-display text-3xl tracking-wide text-ink md:mb-10 md:text-[44px] md:leading-tight">
 		{currentLocale === 'ja' ? '商品一覧' : 'All Products'}
 	</h1>
 
 	<!-- ✅ カテゴリ選択 -->
-	<div class="flex flex-wrap gap-3 mb-10">
+	<div class="-mx-4 mb-10 flex gap-2.5 overflow-x-auto px-4 pb-1 md:mx-0 md:mb-14 md:flex-wrap md:px-0">
 		<button
-			class="px-4 py-2 text-sm border rounded hover:bg-color1 transition {selectedCategory === null ? 'bg-color1 text-white' : ''}"
+			class="chip {selectedCategory === null ? 'chip-active' : ''}"
 			on:click={() => updateQuery(null)}
 		>
 			{currentLocale === 'ja' ? 'すべて' : 'All'}
@@ -73,7 +73,7 @@
 
 		{#each categories as cat}
 			<button
-				class="px-4 py-2 text-sm border rounded hover:bg-color1 transition {selectedCategory === cat ? 'bg-color1 text-white' : ''}"
+				class="chip {selectedCategory === cat ? 'chip-active' : ''}"
 				on:click={() => updateQuery(cat)}
 			>
 				{cat}
@@ -83,14 +83,38 @@
 
 	<!-- ✅ 商品一覧 -->
 	{#if filtered.length > 0}
-		<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+		<div class="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 md:grid-cols-3 md:gap-x-8">
 			{#each filtered as product}
 				<ProductCard {product} {currentLocale} />
 			{/each}
 		</div>
 	{:else}
-		<p class="text-sm text-gray-500">
+		<p class="py-16 text-center text-sm text-muted">
 			{currentLocale === 'ja' ? '該当する商品がありません。' : 'No products found.'}
 		</p>
 	{/if}
 </div>
+
+<style>
+	.chip {
+		flex-shrink: 0;
+		white-space: nowrap;
+		border-radius: 9999px;
+		border: 1px solid #e6ded7;
+		background: #fff;
+		padding: 0.5rem 1.15rem;
+		font-size: 12.5px;
+		letter-spacing: 0.06em;
+		color: #2a2422;
+		transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+	}
+	.chip:hover {
+		border-color: rgba(31, 26, 24, 0.6);
+	}
+	.chip-active,
+	.chip-active:hover {
+		background: #1f1a18;
+		border-color: #1f1a18;
+		color: #fff;
+	}
+</style>
