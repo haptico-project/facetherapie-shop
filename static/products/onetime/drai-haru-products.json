@@ -60,7 +60,11 @@
       "en": "Dr.AI haru Accessory"
     },
     "new": true,
-    "disabled": false
+    "disabled": false,
+    "variant": {
+      "group": "haru-collagen-mask",
+      "color": "pink"
+    }
   },
   {
     "id": "price_1RxRPFPo9yD7PttVUgy91ldS",
@@ -81,7 +85,11 @@
       "en": "Dr.AI haru Accessory"
     },
     "new": true,
-    "disabled": false
+    "disabled": false,
+    "variant": {
+      "group": "haru-collagen-mask",
+      "color": "blue"
+    }
   },
   {
     "id": "price_1RxRRRPo9yD7PttVekKoip9f",
@@ -102,7 +110,12 @@
       "en": "Dr.AI haru Accessory"
     },
     "new": true,
-    "disabled": false
+    "disabled": false,
+    "variant": {
+      "group": "haru-round-cover",
+      "size": "small",
+      "color": "pink"
+    }
   },
   {
     "id": "price_1RxRRfPo9yD7PttVQXXcI2jN",
@@ -123,7 +136,12 @@
       "en": "Dr.AI haru Accessory"
     },
     "new": true,
-    "disabled": false
+    "disabled": false,
+    "variant": {
+      "group": "haru-round-cover",
+      "size": "small",
+      "color": "black"
+    }
   },
   {
     "id": "price_1RxRTQPo9yD7PttVsu5yV8Hn",
@@ -144,7 +162,12 @@
       "en": "Dr.AI haru Accessory"
     },
     "new": true,
-    "disabled": false
+    "disabled": false,
+    "variant": {
+      "group": "haru-round-cover",
+      "size": "large",
+      "color": "pink"
+    }
   },
   {
     "id": "price_1RxRTePo9yD7PttVHT1mSzcn",
@@ -165,6 +188,11 @@
       "en": "Dr.AI haru Accessory"
     },
     "new": true,
-    "disabled": false
+    "disabled": false,
+    "variant": {
+      "group": "haru-round-cover",
+      "size": "large",
+      "color": "black"
+    }
   }
 ]

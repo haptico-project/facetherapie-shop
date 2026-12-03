@@ -54,7 +54,11 @@
       "en": "Kaorhythm Accessory"
     },
     "new": false,
-    "disabled": false
+    "disabled": false,
+    "variant": {
+      "group": "kaorhythm-towel-band",
+      "color": "pink"
+    }
   },
   {
     "id": "price_1QoDEuPo9yD7PttVtYzDWCyy",
@@ -75,7 +79,11 @@
       "en": "Kaorhythm Accessory"
     },
     "new": false,
-    "disabled": false
+    "disabled": false,
+    "variant": {
+      "group": "kaorhythm-towel-band",
+      "color": "blue"
+    }
   },
   {
     "id": "price_1QoDFPPo9yD7PttVopCDpAKa",
@@ -96,7 +104,11 @@
       "en": "Kaorhythm Accessory"
     },
     "new": false,
-    "disabled": false
+    "disabled": false,
+    "variant": {
+      "group": "kaorhythm-towel-plain",
+      "color": "pink"
+    }
   },
   {
     "id": "price_1QoDFtPo9yD7PttVsOr6lW7V",
@@ -117,7 +129,11 @@
       "en": "Kaorhythm Accessory"
     },
     "new": false,
-    "disabled": false
+    "disabled": false,
+    "variant": {
+      "group": "kaorhythm-towel-plain",
+      "color": "white"
+    }
   },
   {
     "id": "price_1QoDKEPo9yD7PttVoMhjbpZ3",

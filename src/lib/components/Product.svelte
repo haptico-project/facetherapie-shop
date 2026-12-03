@@ -5,8 +5,11 @@
 	import { cart } from '$lib/stores/cart';
 	import type { CartItem } from '$lib/stores/cart';
 	import { fadeInOnLoad } from '$lib/actions/fadeInOnLoad';
+	import VariantSelector from '$lib/components/VariantSelector.svelte';
 
 	export let product: Product;
+	/** 同じグループの商品（色・サイズ違い）。単独商品なら空か自分だけ */
+	export let members: Product[] = [];
 
 	let currentLocale: 'ja' | 'en' = 'ja';
 	$: locale.subscribe(v => currentLocale = v);
@@ -76,6 +79,8 @@
 				<h1 lang={currentLocale} class="font-display text-[28px] leading-snug tracking-[0.01em] text-ink [line-break:strict] [text-wrap:balance] [word-break:auto-phrase] md:text-[40px] md:leading-tight">{product.name[currentLocale]}</h1>
 				<p class="price mt-4 text-xl text-color1 md:text-2xl">¥{product.price.toLocaleString()}</p>
 			</div>
+
+			<VariantSelector {product} {members} locale={currentLocale} />
 
 			<p class="whitespace-pre-wrap text-sm leading-loose text-textColor/80">
 				{product.description[currentLocale]}
